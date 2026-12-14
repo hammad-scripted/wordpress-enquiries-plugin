@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env: { MYSQL_DATABASE: wordpress, MYSQL_USER: wp, MYSQL_PASSWORD: wp, MYSQL_ROOT_PASSWORD: root }
+        ports: ["3306:3306"]
+        options: --health-cmd "mysqladmin ping -h 127.0.0.1" --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', tools: wp-cli }
+      - name: Lint PHP
+        run: find smart-enquiries tests demo -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Install WordPress
+        run: |
+          mkdir /tmp/wp && cd /tmp/wp
+          wp core download --quiet
+          wp config create --dbname=wordpress --dbuser=wp --dbpass=wp --dbhost=127.0.0.1 --skip-check
+          wp core install --url=http://localhost --title=CI --admin_user=admin --admin_password=admin --admin_email=ci@example.com --skip-email
+          ln -s "$GITHUB_WORKSPACE/smart-enquiries" wp-content/plugins/smart-enquiries
+      - name: Integration tests
+        run: php tests/integration-test.php /tmp/wp

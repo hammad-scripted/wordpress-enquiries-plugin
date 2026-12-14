@@ -1,0 +1,19 @@
+.sme { max-width: 760px; margin-inline: auto; padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 16px;
+  background: var(--wp--preset--color--base-2, #f7f5f2); box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); }
+.sme__heading { margin: 0 0 0.35em; }
+.sme__intro { margin: 0 0 1.25em; opacity: 0.8; }
+.sme__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1.1rem; }
+.sme__field { display: flex; flex-direction: column; gap: 0.35rem; margin: 0; }
+.sme__field--full { grid-column: 1 / -1; }
+.sme__field label { font-size: 0.875rem; font-weight: 600; }
+.sme__field input, .sme__field select, .sme__field textarea {
+  font: inherit; font-size: 1rem; padding: 0.7rem 0.8rem; border: 1px solid #d7d2cb; border-radius: 10px; background: #fff; color: inherit; width: 100%; box-sizing: border-box; }
+.sme__field :focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.sme__field [aria-invalid="true"] { border-color: #b3261e; }
+.sme__error { color: #b3261e; font-size: 0.85rem; }
+.sme__submit { margin-top: 1.25rem; cursor: pointer; }
+.sme__notice { padding: 0.9rem 1.1rem; border-radius: 10px; margin-bottom: 1rem; }
+.sme__notice--ok { background: #e6f4ea; color: #1e5631; }
+.sme__notice--err { background: #fde8e7; color: #8c1d18; }
+.sme__hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 640px) { .sme__grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "smart-enquiries/form",
+  "title": "Enquiry form",
+  "category": "widgets",
+  "icon": "email-alt",
+  "description": "Lead capture form. Submissions appear under Enquiries in the dashboard.",
+  "keywords": ["contact", "form", "lead", "booking"],
+  "textdomain": "smart-enquiries",
+  "attributes": {
+    "heading": { "type": "string", "default": "Book a call back" },
+    "intro": { "type": "string", "default": "Tell us what you need and we'll call you within one working day." },
+    "buttonLabel": { "type": "string", "default": "Request a call back" }
+  },
+  "supports": { "html": false, "align": ["wide"], "spacing": { "margin": true } },
+  "editorScript": "file:./editor.js",
+  "style": "sme-form"
+}
